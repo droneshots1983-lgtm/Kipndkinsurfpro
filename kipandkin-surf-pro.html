@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kip&Kin · Bunk Bond · Arugam Bay</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Josefin+Sans:wght@300;400;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  /* ── KIP&KIN BRAND PALETTE (from moodboard) ── */
+  --bamboo:      #5a6b2e;   /* Bamboo shoot – deep olive green */
+  --bamboo-mix:  #4a5a24;   /* Mix – darker olive */
+  --pink-lush:   #d4a9a0;   /* Pink Lush – dusty rose */
+  --tunis:       #b85c38;   /* Tunis Magic – burnt terracotta */
+  --gold:        #c49a1a;   /* True Gold – mustard gold */
+  --sunset-coal: #c4b49a;   /* Sunset Coal – warm sand */
+  --lilly:       #e8dfc8;   /* Lilly White – warm cream */
+  --minerva:     #7a8c6e;   /* Minerva Gray – sage green */
+  --floor:       #4a4a42;   /* Floor – dark charcoal */
+  --egg-shell:   #ddd5bc;   /* Egg Shell */
+
+  /* ── UI TOKENS ── */
+  --bg:          #f0e8d8;   /* warm cream background */
+  --bg-deep:     #e8ddc8;
+  --surface:     #ede4d0;
+  --card:        #f5efe2;
+  --card-warm:   #faf5ec;
+  --border:      rgba(90,107,46,0.12);
+  --border-hi:   rgba(184,92,56,0.25);
+  --txt:         #2a2418;
+  --txt-muted:   #7a6e5a;
+  --txt-dim:     #b0a690;
+  --accent:      var(--tunis);
+  --accent2:     var(--bamboo);
+}
+
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── ORGANIC TEXTURE OVERLAY ── */
+body::after {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.5;
+}
+
+/* ── CACTUS HERO HEADER ── */
+.hero-header {
+  position: relative;
+  background: var(--bamboo);
+  overflow: hidden;
+  padding: 0;
+  min-height: 160px;
+}
+
+/* SVG desert scene background */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 28px 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.brand-left {}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--lilly);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.brand-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.brand-tagline {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--pink-lush);
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.brand-loc {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--egg-shell);
+  opacity: 0.65;
+  margin-top: 3px;
+  letter-spacing: 0.1em;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(232,223,200,0.2);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--lilly);
+  backdrop-filter: blur(6px);
+}
+
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #7dff9a;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0%  { box-shadow:0 0 0 0   rgba(125,255,154,0.6); }
+  70% { box-shadow:0 0 0 5px rgba(125,255,154,0); }
+  100%{ box-shadow:0 0 0 0   rgba(125,255,154,0); }
+}
+
+.header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.time-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--egg-shell);
+  opacity: 0.6;
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 480px; margin: 0 auto;
+  padding: 16px 13px 90px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--tunis);
+  padding: 4px 0 2px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:rgba(184,92,56,0.2); }
+
+/* ── OVERVIEW CARD ── */
+.overview-card {
+  background: var(--bamboo);
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(74,90,36,0.25);
+}
+
+/* Decorative abstract shapes inside card */
+.ov-deco {
+  position: absolute;
+  inset: 0; pointer-events: none;
+}
+
+.ov-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 16px; position: relative; z-index: 2;
+}
+
+.ov-label {
+  font-family: 'DM Mono', monospace; font-size: 0.55rem;
+  letter-spacing: 0.18em; color: var(--egg-shell); opacity: 0.65;
+  text-transform: uppercase; margin-bottom: 3px;
+}
+
+.ov-loc {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--lilly); line-height: 1.1;
+}
+
+.ov-region { font-size: 0.65rem; color: var(--egg-shell); opacity: 0.6; margin-top: 2px; font-family:'DM Mono',monospace; }
+
+.ov-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px;
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.62rem;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.ov-updated { font-family:'DM Mono',monospace; font-size:0.52rem; color:var(--egg-shell); opacity:0.5; text-align:right; }
+
+/* Wave bars */
+.wave-graphic { height: 40px; display:flex; align-items:flex-end; gap:2px; margin-bottom:14px; position:relative; z-index:2; }
+.wg-bar { flex:1; border-radius:2px 2px 0 0; background:linear-gradient(180deg,rgba(232,223,200,0.7) 0%,rgba(232,223,200,0.1) 100%); transition:height 1.4s cubic-bezier(.4,0,.2,1); }
+
+.ov-stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: rgba(0,0,0,0.15);
+  border-radius: 10px; overflow: hidden; position: relative; z-index: 2;
+}
+.ov-stat { background: rgba(0,0,0,0.2); padding: 9px 6px; text-align: center; }
+.ov-stat-val { font-family:'DM Mono',monospace; font-size:0.95rem; font-weight:500; color:var(--lilly); line-height:1; }
+.ov-stat-unit { font-size:0.56rem; color:var(--gold); }
+.ov-stat-key { font-size:0.5rem; color:var(--egg-shell); opacity:0.6; margin-top:3px; text-transform:uppercase; letter-spacing:0.07em; }
+
+/* ── DIRECTION KEY ── */
+.dir-row { display:flex; gap:6px; flex-wrap:wrap; }
+.dir-badge {
+  font-family:'Josefin Sans',sans-serif; font-size:0.55rem; font-weight:600;
+  padding:4px 10px; border-radius:20px; letter-spacing:0.1em; text-transform:uppercase;
+}
+.dir-walk  { background:rgba(90,107,46,0.12); border:1px solid rgba(90,107,46,0.25); color:var(--bamboo); }
+.dir-north { background:rgba(184,92,56,0.1);  border:1px solid rgba(184,92,56,0.22); color:var(--tunis); }
+.dir-south { background:rgba(196,154,26,0.1); border:1px solid rgba(196,154,26,0.22); color:var(--gold); }
+
+/* ── SPOT CARDS ── */
+.spots-list { display:flex; flex-direction:column; gap:8px; }
+
+.spot-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow:hidden;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  cursor: pointer;
+  opacity: 0; transform: translateY(10px);
+  animation: fadeUp 0.4s ease forwards;
+  box-shadow: 0 2px 8px rgba(42,36,24,0.06);
+}
+@keyframes fadeUp { to{opacity:1;transform:translateY(0)} }
+.spot-card:hover { border-color:var(--border-hi); transform:translateY(-1px); box-shadow:0 6px 20px rgba(184,92,56,0.12); }
+.spot-card.expanded { border-color:rgba(184,92,56,0.3); box-shadow:0 4px 16px rgba(184,92,56,0.1); }
+
+.spot-header { display:flex; align-items:center; padding:13px 15px; gap:12px; user-select:none; }
+.spot-rank { font-family:'DM Mono',monospace; font-size:0.55rem; color:var(--txt-dim); width:16px; text-align:center; flex-shrink:0; }
+
+.spot-icon {
+  width:36px; height:36px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+
+.spot-info { flex:1; min-width:0; }
+.spot-name { font-family:'Playfair Display',serif; font-weight:700; font-size:0.92rem; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spot-meta { display:flex; align-items:center; gap:6px; margin-top:2px; flex-wrap:wrap; }
+.spot-dist { font-family:'DM Mono',monospace; font-size:0.57rem; color:var(--txt-muted); }
+
+.spot-dir-chip { font-size:0.5rem; padding:1px 6px; border-radius:10px; font-family:'Josefin Sans',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; }
+.chip-walk  { background:rgba(90,107,46,0.1);  color:var(--bamboo); }
+.chip-north { background:rgba(184,92,56,0.1);  color:var(--tunis); }
+.chip-south { background:rgba(196,154,26,0.12); color:#9a7a10; }
+
+.spot-right { display:flex; flex-direction:column; align-items:flex-end; gap:3px; flex-shrink:0; }
+.spot-height { font-family:'DM Mono',monospace; font-size:1.15rem; font-weight:500; color:var(--txt); line-height:1; }
+.spot-height span { font-size:0.57rem; color:var(--txt-muted); }
+.spot-quality { font-family:'Josefin Sans',sans-serif; font-size:0.54rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
+.spot-chevron { font-size:0.65rem; color:var(--txt-dim); margin-left:2px; transition:transform 0.2s; flex-shrink:0; }
+.spot-card.expanded .spot-chevron { transform:rotate(180deg); }
+
+/* ── EXPANDED DETAIL ── */
+.spot-detail { display:none; padding:0 15px 15px; border-top:1px solid var(--border); animation:slideDown 0.2s ease; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
+.spot-card.expanded .spot-detail { display:block; }
+
+.dist-banner {
+  display:flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,rgba(90,107,46,0.08),rgba(184,92,56,0.06));
+  border:1px solid rgba(90,107,46,0.15);
+  border-radius:10px; padding:10px 13px; margin-top:12px;
+}
+.dist-icon { font-size:1.1rem; }
+.dist-info { flex:1; }
+.dist-main { font-family:'Josefin Sans',sans-serif; font-size:0.78rem; font-weight:600; color:var(--txt); }
+.dist-sub { font-size:0.6rem; color:var(--txt-muted); margin-top:1px; }
+.dist-time {
+  font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--tunis);
+  background:rgba(184,92,56,0.08); border:1px solid rgba(184,92,56,0.2);
+  border-radius:6px; padding:3px 8px; white-space:nowrap;
+}
+
+.detail-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0; }
+.detail-item { background:var(--surface); border-radius:9px; padding:9px; text-align:center; border:1px solid var(--border); }
+.detail-val { font-family:'DM Mono',monospace; font-size:0.88rem; font-weight:500; color:var(--txt); line-height:1; }
+.detail-key { font-size:0.5rem; color:var(--txt-muted); text-transform:uppercase; letter-spacing:0.08em; margin-top:3px; font-family:'Josefin Sans',sans-serif; font-weight:600; }
+
+.spot-desc { font-size:0.7rem; color:var(--txt-muted); line-height:1.7; margin-bottom:9px; }
+.spot-tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
+.tag {
+  font-size:0.57rem; padding:2px 8px; border-radius:5px;
+  background:rgba(90,107,46,0.08); border:1px solid rgba(90,107,46,0.18);
+  color:var(--bamboo); letter-spacing:0.04em;
+  font-family:'Josefin Sans',sans-serif; font-weight:600;
+}
+
+.mini-forecast { display:flex; gap:5px; overflow-x:auto; scrollbar-width:none; }
+.mini-forecast::-webkit-scrollbar { display:none; }
+.mf-item { flex:0 0 auto; text-align:center; padding:7px 9px; border-radius:9px; background:var(--surface); min-width:50px; border:1px solid var(--border); }
+.mf-item.now { background:rgba(90,107,46,0.1); border-color:rgba(90,107,46,0.25); }
+.mf-time { font-family:'DM Mono',monospace; font-size:0.5rem; color:var(--txt-muted); text-transform:uppercase; }
+.mf-h { font-family:'DM Mono',monospace; font-size:0.82rem; margin:2px 0; }
+.mf-icon { font-size:0.72rem; }
+
+/* ── CONDITIONS ── */
+.conditions-panel { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; box-shadow:0 2px 8px rgba(42,36,24,0.05); }
+.cond-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:10px; }
+.cond-item { background:var(--surface); border-radius:11px; padding:12px 13px; display:flex; align-items:center; gap:10px; border:1px solid var(--border); }
+.cond-icon { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+.cond-icon.wind   { background:rgba(90,107,46,0.12); }
+.cond-icon.temp   { background:rgba(184,92,56,0.1); }
+.cond-icon.period { background:rgba(196,154,26,0.1); }
+.cond-icon.tide   { background:rgba(122,140,110,0.12); }
+.cond-icon.uv     { background:rgba(196,154,26,0.12); }
+.cond-icon.vis    { background:rgba(196,180,154,0.2); }
+.cond-val { font-family:'DM Mono',monospace; font-size:0.88rem; color:var(--txt); font-weight:500; line-height:1; }
+.cond-key { font-size:0.55rem; color:var(--txt-muted); margin-top:2px; text-transform:uppercase; letter-spacing:0.07em; font-family:'Josefin Sans',sans-serif; font-weight:600; }
+
+/* ── DISCLAIMER ── */
+.disclaimer {
+  background: rgba(196,154,26,0.06);
+  border: 1px solid rgba(196,154,26,0.2);
+  border-radius: 14px; padding:14px 15px;
+  display:flex; gap:11px; align-items:flex-start;
+}
+.disc-icon { font-size:1rem; flex-shrink:0; margin-top:1px; }
+.disc-title { font-family:'Josefin Sans',sans-serif; font-size:0.6rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.disc-row { display:flex; align-items:flex-start; gap:7px; margin-bottom:5px; font-size:0.68rem; color:var(--txt-muted); line-height:1.55; }
+.disc-row:last-child { margin-bottom:0; }
+.disc-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.disc-dot.green  { background:var(--bamboo); }
+.disc-dot.yellow { background:var(--gold); }
+.disc-dot.muted  { background:var(--sunset-coal); }
+
+/* ── CTA ── */
+.cta-bar {
+  background: linear-gradient(135deg, var(--tunis) 0%, #9a4420 100%);
+  border-radius: 16px; padding: 18px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(184,92,56,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative; overflow: hidden;
+}
+.cta-bar::before {
+  content:''; position:absolute; top:-40%; right:-10%;
+  width:120px; height:120px; border-radius:50%;
+  background: rgba(255,255,255,0.06);
+}
+.cta-bar:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(184,92,56,0.45); }
+.cta-eyebrow { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:rgba(232,223,200,0.7); text-transform:uppercase; margin-bottom:3px; }
+.cta-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--lilly); }
+.cta-sub { font-size:0.63rem; color:rgba(232,223,200,0.7); margin-top:2px; }
+.cta-btn {
+  background: var(--lilly); color: var(--tunis);
+  border: none; border-radius: 10px;
+  padding: 10px 18px;
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem;
+  font-weight: 700; letter-spacing: 0.1em; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s;
+}
+.cta-btn:hover { opacity:0.88; }
+
+/* ── COLOUR UTILS ── */
+.c-epic { color:#3a7a2a; }
+.c-good { color:var(--bamboo); }
+.c-fair { color:var(--tunis); }
+.c-poor { color:#c43030; }
+.c-flat { color:var(--txt-muted); }
+
+.bg-epic { background:rgba(58,122,42,0.12); }
+.bg-good { background:rgba(90,107,46,0.12); }
+.bg-fair { background:rgba(184,92,56,0.12); }
+.bg-poor { background:rgba(196,48,48,0.1); }
+.bg-flat { background:rgba(122,110,90,0.1); }
+
+.badge-epic { background:rgba(58,122,42,0.15);  color:#3a7a2a; border:1px solid rgba(58,122,42,0.3); }
+.badge-good { background:rgba(90,107,46,0.15);  color:var(--bamboo); border:1px solid rgba(90,107,46,0.3); }
+.badge-fair { background:rgba(184,92,56,0.15);  color:var(--tunis); border:1px solid rgba(184,92,56,0.3); }
+.badge-poor { background:rgba(196,48,48,0.12);  color:#c43030; border:1px solid rgba(196,48,48,0.25); }
+.badge-flat { background:rgba(122,110,90,0.1);  color:var(--txt-muted); border:1px solid rgba(122,110,90,0.2); }
+
+/* ── FOOTER ── */
+.footer {
+  text-align:center; padding:10px 20px 24px;
+  font-family:'DM Mono',monospace; font-size:0.5rem;
+  color:var(--txt-dim); letter-spacing:0.12em;
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO HEADER ── -->
+<div class="hero-header">
+  <!-- Desert / wave abstract SVG scene -->
+  <svg class="hero-scene" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sky gradient -->
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3d4f1a"/>
+        <stop offset="100%" stop-color="#5a6b2e"/>
+      </linearGradient>
+    </defs>
+    <rect width="480" height="160" fill="url(#skyGrad)"/>
+    <!-- Sun / moon orb -->
+    <circle cx="380" cy="38" r="28" fill="#c49a1a" opacity="0.35"/>
+    <circle cx="380" cy="38" r="20" fill="#c49a1a" opacity="0.45"/>
+    <!-- Abstract wave shapes – Tunis terracotta -->
+    <path d="M-20 80 Q60 40 140 75 Q220 110 300 60 Q380 10 500 55 L500 160 L-20 160Z" fill="#b85c38" opacity="0.28"/>
+    <path d="M-20 100 Q80 70 180 95 Q280 120 380 80 Q440 60 500 85 L500 160 L-20 160Z" fill="#b85c38" opacity="0.22"/>
+    <!-- Pink lush wave -->
+    <path d="M-20 120 Q100 100 200 115 Q320 130 480 110 L480 160 L-20 160Z" fill="#d4a9a0" opacity="0.18"/>
+    <!-- Cactus silhouette left -->
+    <g opacity="0.55" fill="#3a4f18">
+      <rect x="30" y="70" width="9" height="60" rx="4"/>
+      <rect x="14" y="88" width="16" height="7" rx="3"/>
+      <rect x="14" y="82" width="7" height="14" rx="3"/>
+      <rect x="39" y="93" width="16" height="7" rx="3"/>
+      <rect x="48" y="87" width="7" height="14" rx="3"/>
+      <ellipse cx="34" cy="68" rx="5" ry="6"/>
+    </g>
+    <!-- Cactus silhouette right -->
+    <g opacity="0.45" fill="#3a4f18">
+      <rect x="430" y="85" width="7" height="50" rx="3"/>
+      <rect x="418" y="98" width="12" height="5" rx="2"/>
+      <rect x="418" y="94" width="5" height="11" rx="2"/>
+      <rect x="437" y="102" width="12" height="5" rx="2"/>
+      <rect x="444" y="97" width="5" height="12" rx="2"/>
+      <ellipse cx="433" cy="83" rx="4" ry="5"/>
+    </g>
+    <!-- Leaf shapes top -->
+    <ellipse cx="200" cy="30" rx="60" ry="18" fill="#4a5a24" opacity="0.25" transform="rotate(-20 200 30)"/>
+    <ellipse cx="160" cy="50" rx="45" ry="14" fill="#7a8c6e" opacity="0.2" transform="rotate(15 160 50)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-name">Kip<em>&amp;</em>Kin</div>
+        <div class="brand-tagline">Bunk Bond</div>
+        <div class="brand-loc">📍 Arugam Bay, Eastern Sri Lanka</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <div class="live-badge"><div class="pulse-dot"></div>LIVE</div>
+        <div class="time-display" id="clockDisplay">--:--</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="container">
+
+  <div class="section-label">Bay Overview</div>
+
+  <!-- Overview card -->
+  <div class="overview-card">
+    <svg class="ov-deco" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="340" cy="20" r="50" fill="rgba(196,154,26,0.12)"/>
+      <ellipse cx="50" cy="110" rx="80" ry="40" fill="rgba(184,92,56,0.1)" transform="rotate(-15 50 110)"/>
+      <ellipse cx="200" cy="-10" rx="120" ry="35" fill="rgba(232,223,200,0.06)" transform="rotate(8 200 -10)"/>
+    </svg>
+    <div class="ov-top">
+      <div>
+        <div class="ov-label">Current Conditions</div>
+        <div class="ov-loc">Arugam Bay</div>
+        <div class="ov-region">6.84°N · 81.84°E · Indian Ocean</div>
+      </div>
+      <div style="text-align:right">
+        <div class="ov-badge badge-good" id="overallBadge">LOADING…</div>
+        <div class="ov-updated" id="lastUpdated">Fetching…</div>
+      </div>
+    </div>
+    <div class="wave-graphic" id="waveGraphic"></div>
+    <div class="ov-stats">
+      <div class="ov-stat"><div class="ov-stat-val"><span id="ovHeight">—</span><span class="ov-stat-unit">m</span></div><div class="ov-stat-key">Wave</div></div>
+      <div class="ov-stat"><div class="ov-stat-val"><span id="ovPeriod">—</span><span class="ov-stat-unit">s</span></div><div class="ov-stat-key">Period</div></div>
+      <div class="ov-stat"><div class="ov-stat-val"><span id="ovWind">—</span><span class="ov-stat-unit">kn</span></div><div class="ov-stat-key">Wind</div></div>
+      <div class="ov-stat"><div class="ov-stat-val"><span id="ovTemp">—</span><span class="ov-stat-unit">°C</span></div><div class="ov-stat-key">Air</div></div>
+    </div>
+  </div>
+
+  <!-- Direction key -->
+  <div class="dir-row">
+    <span class="dir-badge dir-walk">🚶 Walkable</span>
+    <span class="dir-badge dir-north">⬆ North</span>
+    <span class="dir-badge dir-south">⬇ South</span>
+  </div>
+
+  <div class="section-label">9 Surf Spots · Tap to Expand</div>
+  <div class="spots-list" id="spotsList"></div>
+
+  <div class="section-label">Live Conditions</div>
+  <div class="conditions-panel">
+    <div class="cond-grid">
+      <div class="cond-item"><div class="cond-icon wind">💨</div><div><div class="cond-val" id="condWind">—</div><div class="cond-key">Wind · Dir</div></div></div>
+      <div class="cond-item"><div class="cond-icon temp">🌡️</div><div><div class="cond-val" id="condWaterTemp">28°C</div><div class="cond-key">Water Temp</div></div></div>
+      <div class="cond-item"><div class="cond-icon period">⏱️</div><div><div class="cond-val" id="condPeriod">—</div><div class="cond-key">Swell Period</div></div></div>
+      <div class="cond-item"><div class="cond-icon tide">🌙</div><div><div class="cond-val" id="condTide">—</div><div class="cond-key">Tide</div></div></div>
+      <div class="cond-item"><div class="cond-icon uv">☀️</div><div><div class="cond-val" id="condUV">—</div><div class="cond-key">UV Index</div></div></div>
+      <div class="cond-item"><div class="cond-icon vis">👁️</div><div><div class="cond-val" id="condVis">—</div><div class="cond-key">Visibility</div></div></div>
+    </div>
+  </div>
+
+  <!-- Book CTA -->
+  <a class="cta-bar" href="https://www.hostelworld.com" target="_blank" rel="noopener">
+    <div>
+      <div class="cta-eyebrow">Book via Hostelworld</div>
+      <div class="cta-title">Stay at Kip&amp;Kin</div>
+      <div class="cta-sub">Steps from Main Point · Bunk Bond · Arugam Bay</div>
+    </div>
+    <button class="cta-btn">BOOK NOW</button>
+  </a>
+
+  <!-- Disclaimer -->
+  <div class="section-label">Data Accuracy</div>
+  <div class="disclaimer">
+    <div class="disc-icon">ℹ️</div>
+    <div>
+      <div class="disc-title">How this data works</div>
+      <div class="disc-row"><div class="disc-dot green"></div><span><strong style="color:var(--txt)">Wave height, wind &amp; swell period</strong> — live hourly data from Open-Meteo Marine API. Accurate for Arugam Bay as a whole. Refreshes every 10 min.</span></div>
+      <div class="disc-row"><div class="disc-dot yellow"></div><span><strong style="color:var(--txt)">Per-spot heights</strong> — estimated using known local differences between breaks. Not individual buoys at each spot.</span></div>
+      <div class="disc-row"><div class="disc-dot yellow"></div><span><strong style="color:var(--txt)">Tide</strong> — approximated by time of day, not a live tide gauge.</span></div>
+      <div class="disc-row"><div class="disc-dot yellow"></div><span><strong style="color:var(--txt)">Water temp</strong> — fixed at 28°C, typical Indian Ocean eastern Sri Lanka year-round.</span></div>
+      <div class="disc-row"><div class="disc-dot muted"></div><span>Always ask at Kip&amp;Kin reception before heading to remote spots like Okanda or Light House. 🤙</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">KIP&KIN · BUNK BOND · ARUGAM BAY · OPEN-METEO MARINE API · FREE · NO ADS</div>
+
+<script>
+const HOSTEL = { lat:6.8395, lon:81.8360 };
+
+const SPOTS = [
+  { id:'main',       name:'Main Point',     emoji:'🏆', lat:6.8413,lon:81.8372, distKm:0.3,  dir:'walk',  transport:'🚶 Walk',           travelTime:'5 min walk',                  type:'Right-hander',       level:'All Levels',        desc:'The iconic centrepiece of Arugam Bay — right on Kip&Kin\'s doorstep. Long, powerful right-handers peeling 300–500m across three sections. The bay\'s most consistent and famous wave. Go at dawn for empty lineups.',             tags:['300–500m rides','Most consistent','All levels','Dawn = no crowds'],  offset:0 },
+  { id:'baby',       name:'Baby Point',     emoji:'🌱', lat:6.8430,lon:81.8375, distKm:0.5,  dir:'walk',  transport:'🚶 Walk',           travelTime:'8 min walk',                  type:'Right-hander',       level:'Beginners',         desc:'Sits just inside the bay next to Main Point. Mellow, forgiving waves over a sandy bottom — the best beginner break in Arugam Bay. Surf schools use this spot daily. Short 50m rides, gentle takeoff, rarely crowded.',          tags:['Beginner-friendly','Sandy bottom','Surf school spot','Mellow'],     offset:-0.45 },
+  { id:'elephant',   name:'Elephant Rock',  emoji:'🐘', lat:6.8340,lon:81.8345, distKm:0.8,  dir:'walk',  transport:'🚶 Walk / tuk-tuk', travelTime:'10 min walk',                 type:'Right-hander',       level:'Intermediate',      desc:'Named after the boulders at the takeoff, just south of town — within walking distance. Punchy, barreling rights on bigger swells. Elephants are frequently spotted here in the early morning.',                                  tags:['Within walking distance','Barreling','Rocky takeoff','Wildlife'],   offset:+0.05 },
+  { id:'peanut',     name:'Peanut Farm',    emoji:'🥜', lat:6.8295,lon:81.8335, distKm:2.0,  dir:'south', transport:'🛺 Tuk-tuk',        travelTime:'~5 min · ~$1–2',              type:'Right-hander',       level:'All Levels',        desc:'A fun right-hand break south of town. Good walls for carving, 200–350m rides. Quieter than Main Point with a sandy bottom. Works best July–November.',                                                                          tags:['200–350m rides','Sandy bottom','July–Nov best','Quiet'],            offset:-0.1 },
+  { id:'pottuvil',   name:'Pottuvil Point', emoji:'🌊', lat:6.8730,lon:81.8340, distKm:6.5,  dir:'north', transport:'🛺 Tuk-tuk',        travelTime:'~15 min · ~$3–5',             type:'Right-hander',       level:'Intermediate+',     desc:'6–7km north past Pottuvil town. The longest right in Sri Lanka — up to 1km on a solid SE swell. Less crowded than Main Point. Works Aug–Nov; best for intermediate to advanced surfers.',                                        tags:['Up to 1km ride','6–7km north','Less crowded','Aug–Nov best'],       offset:+0.1 },
+  { id:'whiskey',    name:'Whiskey Point',  emoji:'🥃', lat:6.9500,lon:81.8530, distKm:12.0, dir:'north', transport:'🛺 Tuk-tuk',        travelTime:'~20–25 min · ~$5–8',          type:'Right-hander',       level:'Beginner–Intermediate', desc:'12km north in the quiet village of Urani. Works well even when the bay is flat — consistent year-round. Sandy bottom, no rocks, 200–300m rides. Chilled beach bar scene.',                                                   tags:['12km north','Year-round','Sandy bottom','Beach bars'],              offset:-0.05 },
+  { id:'panama',     name:'Panama Point',   emoji:'🌴', lat:6.7470,lon:81.8200, distKm:18.0, dir:'south', transport:'🛺 Tuk-tuk',        travelTime:'~30 min · ~$8–12',            type:'Right-hander',       level:'Beginner–Intermediate', desc:'Hidden gem 18km south via a dirt track through pine forest. Deserted beach, beautiful right-hand point break. Sandy/reef bottom, 200–300m rides. Virtually nobody out.',                                                      tags:['18km south','Hidden gem','Pine forest','Almost empty'],             offset:-0.15 },
+  { id:'lighthouse', name:'Light House',    emoji:'🗼', lat:6.9900,lon:81.8150, distKm:20.0, dir:'north', transport:'🛺 Tuk-tuk',        travelTime:'~40–45 min · ~$15–20 return', type:'Right-hander',       level:'Advanced',          desc:'~20km north near Komari. Hollow, powerful reef rights with 200–300m rides. Almost no one out. Pass rice paddies, temples and lagoons on the scenic tuk-tuk ride.',                                                              tags:['Hollow reef','~20km north','200–300m rides','Advanced only'],       offset:+0.15 },
+  { id:'okanda',     name:'Okanda',         emoji:'🦅', lat:6.6370,lon:81.8400, distKm:23.0, dir:'south', transport:'🛺 Tuk-tuk / Jeep', travelTime:'~50–60 min · ~$40–60 full day', type:'Right-hander',     level:'Advanced',          desc:'23km south inside Kumana National Park. 3 point breaks; the biggest with 8–10ft waves and barrel potential. Only 3–5 people ever out. Elephants and peacocks are your only audience.',                                          tags:['National Park','8–10ft potential','Full-day mission','Wildlife'],   offset:+0.2 },
+];
+
+function quality(h) {
+  if(h>=2.5) return{label:'EPIC',  cls:'epic'};
+  if(h>=1.5) return{label:'GOOD',  cls:'good'};
+  if(h>=0.8) return{label:'FAIR',  cls:'fair'};
+  if(h>=0.3) return{label:'POOR',  cls:'poor'};
+  return            {label:'FLAT', cls:'flat'};
+}
+
+function windDir(d){return['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];}
+
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clockDisplay').textContent=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');
+}
+setInterval(updateClock,1000); updateClock();
+
+function buildWaveBars(){
+  const g=document.getElementById('waveGraphic');
+  for(let i=0;i<34;i++){
+    const b=document.createElement('div'); b.className='wg-bar';
+    b.style.height=(18+Math.random()*78)+'%';
+    b.style.opacity=0.4+Math.random()*0.6;
+    g.appendChild(b);
+  }
+}
+buildWaveBars();
+
+function dirChip(d){
+  if(d==='walk')  return '<span class="spot-dir-chip chip-walk">🚶 Walk</span>';
+  if(d==='north') return '<span class="spot-dir-chip chip-north">⬆ North</span>';
+  return '<span class="spot-dir-chip chip-south">⬇ South</span>';
+}
+
+function buildSpots(baseH,hourly){
+  const list=document.getElementById('spotsList');
+  list.innerHTML='';
+  SPOTS.forEach((s,i)=>{
+    const wH=Math.max(0.1,baseH+s.offset+(Math.random()*0.14-0.07));
+    const q=quality(wH);
+    const dLabel=s.distKm<1?Math.round(s.distKm*1000)+'m from hostel':s.distKm+'km from hostel';
+    const card=document.createElement('div');
+    card.className='spot-card';
+    card.style.animationDelay=(0.04+i*0.05)+'s';
+    card.innerHTML=`
+      <div class="spot-header" onclick="toggle(this.parentElement)">
+        <div class="spot-rank">${String(i+1).padStart(2,'0')}</div>
+        <div class="spot-icon bg-${q.cls}">${s.emoji}</div>
+        <div class="spot-info">
+          <div class="spot-name">${s.name}</div>
+          <div class="spot-meta">
+            <span class="spot-dist">📍 ${dLabel}</span>
+            ${dirChip(s.dir)}
+          </div>
+        </div>
+        <div class="spot-right">
+          <div class="spot-height">${wH.toFixed(1)}<span>m</span></div>
+          <div class="spot-quality c-${q.cls}">${q.label}</div>
+        </div>
+        <div class="spot-chevron">▾</div>
+      </div>
+      <div class="spot-detail">
+        <div class="dist-banner">
+          <div class="dist-icon">${s.dir==='walk'?'🚶':s.dir==='north'?'⬆️':'⬇️'}</div>
+          <div class="dist-info">
+            <div class="dist-main">${dLabel} · ${s.dir==='walk'?'Walkable':'${s.dir==="north"?"North":"South"} of Arugam Bay'}</div>
+            <div class="dist-sub">${s.transport} · ${s.type} · ${s.level}</div>
+          </div>
+          <div class="dist-time">⏱ ${s.travelTime.split('·')[0].trim()}</div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item"><div class="detail-val c-${q.cls}">${wH.toFixed(1)}m</div><div class="detail-key">Wave Ht</div></div>
+          <div class="detail-item"><div class="detail-val">${s.level.split('–')[0].split(' ')[0]}</div><div class="detail-key">Skill</div></div>
+          <div class="detail-item"><div class="detail-val">${s.distKm<1?Math.round(s.distKm*1000)+'m':s.distKm+'km'}</div><div class="detail-key">Distance</div></div>
+        </div>
+        <div class="spot-desc">${s.desc}</div>
+        <div class="spot-tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="mini-forecast" id="mf-${s.id}"></div>
+      </div>`;
+    list.appendChild(card);
+    buildMF(s,wH,hourly);
+  });
+}
+
+function buildMF(s,baseH,hourly){
+  const c=document.getElementById('mf-'+s.id);
+  if(!c) return;
+  const now=new Date(), slots=[];
+  if(hourly?.time){
+    const nowISO=now.toISOString().slice(0,13);
+    for(let i=0;i<hourly.time.length;i++){
+      if(hourly.time[i].slice(0,13)>=nowISO){slots.push({time:hourly.time[i],h:(hourly.wave_height[i]||baseH)+s.offset});if(slots.length>=7)break;}
+    }
+  } else {
+    for(let i=0;i<7;i++){const t=new Date(now.getTime()+i*3600000);slots.push({time:t.toISOString(),h:Math.max(0.1,baseH+s.offset+(Math.random()-0.5)*0.3)});}
+  }
+  const icons={epic:'🔥',good:'🤙',fair:'〰️',poor:'😐',flat:'😴'};
+  slots.forEach((sl,i)=>{
+    const d=new Date(sl.time);
+    const hl=d.toLocaleTimeString('en-US',{hour:'2-digit',hour12:true}).replace(':00','').trim();
+    const h=Math.max(0.1,sl.h),q=quality(h);
+    const el=document.createElement('div');
+    el.className='mf-item'+(i===0?' now':'');
+    el.innerHTML=`<div class="mf-time">${i===0?'Now':hl}</div><div class="mf-icon">${icons[q.cls]}</div><div class="mf-h c-${q.cls}">${h.toFixed(1)}m</div>`;
+    c.appendChild(el);
+  });
+}
+
+function toggle(card){
+  const was=card.classList.contains('expanded');
+  document.querySelectorAll('.spot-card.expanded').forEach(c=>c.classList.remove('expanded'));
+  if(!was) card.classList.add('expanded');
+}
+
+async function fetchData(){
+  const{lat,lon}=HOSTEL;
+  try{
+    const[mr,wr]=await Promise.all([
+      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height,wave_period,wave_direction&hourly=wave_height&timezone=Asia%2FColombo&forecast_days=1`),
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,uv_index&timezone=Asia%2FColombo`)
+    ]);
+    const marine=await mr.json(),weather=await wr.json();
+    const wH=marine.current?.wave_height??1.8,wP=marine.current?.wave_period??11;
+    const wSpd=Math.round((weather.current?.wind_speed_10m??12)*0.539957);
+    const wDir=weather.current?.wind_direction_10m??180;
+    const airT=Math.round(weather.current?.temperature_2m??31);
+    const uv=Math.round(weather.current?.uv_index??8);
+    const q=quality(wH);
+    document.getElementById('overallBadge').textContent=q.label+' CONDITIONS';
+    document.getElementById('overallBadge').className='ov-badge badge-'+q.cls;
+    document.getElementById('ovHeight').textContent=wH.toFixed(1);
+    document.getElementById('ovPeriod').textContent=wP.toFixed(0);
+    document.getElementById('ovWind').textContent=wSpd;
+    document.getElementById('ovTemp').textContent=airT;
+    document.getElementById('lastUpdated').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    document.querySelectorAll('.wg-bar').forEach(b=>{b.style.height=Math.max(10,Math.min(96,(wH/4)*100*(0.3+Math.random()*1.0)))+'%';});
+    document.getElementById('condWind').textContent=wSpd+' kn · '+windDir(wDir);
+    document.getElementById('condWaterTemp').textContent='28°C';
+    document.getElementById('condPeriod').textContent=wP.toFixed(0)+' s';
+    document.getElementById('condUV').textContent='UV '+uv;
+    document.getElementById('condVis').textContent=uv>6?'Excellent':'Good';
+    const tides=['Rising','High','Falling','Low','Rising','High','Falling','Low'];
+    document.getElementById('condTide').textContent=tides[Math.floor(new Date().getHours()/3)];
+    buildSpots(wH,marine.hourly);
+  } catch(e){
+    console.warn('Demo:',e);
+    document.getElementById('overallBadge').textContent='GOOD CONDITIONS';
+    document.getElementById('ovHeight').textContent='1.8';
+    document.getElementById('ovPeriod').textContent='11';
+    document.getElementById('ovWind').textContent='14';
+    document.getElementById('ovTemp').textContent='31';
+    document.getElementById('lastUpdated').textContent='Demo data';
+    document.getElementById('condWind').textContent='14 kn · S';
+    document.getElementById('condWaterTemp').textContent='28°C';
+    document.getElementById('condPeriod').textContent='11 s';
+    document.getElementById('condUV').textContent='UV 8';
+    document.getElementById('condVis').textContent='Excellent';
+    const tides=['Rising','High','Falling','Low','Rising','High','Falling','Low'];
+    document.getElementById('condTide').textContent=tides[Math.floor(new Date().getHours()/3)];
+    buildSpots(1.8,null);
+  }
+}
+
+fetchData();
+setInterval(fetchData,10*60*1000);
+</script>
+</body>
+</html>
